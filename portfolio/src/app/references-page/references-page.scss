@@ -1,0 +1,306 @@
+/* ============================================================
+   COULEURS & VARIABLES
+============================================================ */
+:root {
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --primary-foreground: #ffffff;
+  --muted-bg: #f9fafb;
+  --text-color: #374151;
+  --text-muted: #6b7280;
+}
+
+/* ============================================================
+   TYPOGRAPHIE
+============================================================ */
+.text-section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  word-wrap: break-word;
+  margin-bottom: 1rem;
+}
+
+.text-body {
+  font-size: 1rem;
+  color: var(--text-color);
+  text-align: center;
+}
+
+.text-body-sm {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.text-primary {
+  color: var(--primary);
+}
+
+.text-muted-foreground {
+  color: var(--text-muted);
+}
+
+.font-semibold { font-weight: 600; }
+.italic { font-style: italic; }
+
+/* ============================================================
+   CONTAINERS & GRILLES
+============================================================ */
+.py-16 {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.max-w-7xl {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .max-w-7xl {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .max-w-7xl {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Grid references */
+.references-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .references-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ============================================================
+   CARTES INTERACTIVES
+============================================================ */
+.card-interactive {
+  background-color: #ffffff;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: box-shadow 0.3s ease-in-out, transform 0.2s ease;
+  padding: 1rem;
+  margin: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-interactive:hover {
+  box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+  transform: translateY(-5px);
+}
+
+.card-header {
+  padding: 1rem;
+  background: linear-gradient(90deg, rgba(255,255,255,0.1), rgba(0,0,0,0.05));
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ============================================================
+   BADGES
+============================================================ */
+.badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  display: inline-block;
+}
+
+.badge.outline {
+  border: 1px solid #d1d5db;
+  background-color: transparent;
+  color: var(--text-color);
+}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-outline {
+  border: 1px solid #d1d5db;
+  color: var(--text-color);
+  background-color: transparent;
+}
+
+.btn-outline:hover {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.btn-hero {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+}
+
+.btn-hero:hover {
+  background-color: var(--primary-dark);
+}
+
+/* ============================================================
+   CARTES CTA
+============================================================ */
+.card-elevated {
+  box-shadow: 0 10px 15px rgba(0,0,0,0.15);
+  border-radius: 1rem;
+  overflow: hidden;
+  padding: 2rem;
+  background: linear-gradient(135deg, var(--primary), #9333ea);
+  color: var(--primary-foreground);
+}
+
+/* ============================================================
+   BACKGROUNDS & GRADIENTS
+============================================================ */
+.bg-gradient-subtle {
+  background: linear-gradient(135deg, rgba(79,70,229,0.05), rgba(147,51,234,0.05));
+}
+
+.bg-muted {
+  background-color: var(--muted-bg);
+}
+
+/* ============================================================
+   FLEX UTILITIES
+============================================================ */
+.flex {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.flex-1 { flex: 1; }
+.flex-wrap { flex-wrap: wrap; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+
+/* ============================================================
+   MARGES & PADDINGS
+============================================================ */
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-16 { margin-bottom: 4rem; }
+.p-4 { padding: 1rem; }
+.p-6 { padding: 1.5rem; }
+.p-8 { padding: 2rem; }
+.pt-4 { padding-top: 1rem; }
+
+.space-y-1 > * + * { margin-top: 0.25rem; }
+.space-y-2 > * + * { margin-top: 0.5rem; }
+.space-y-6 > * + * { margin-top: 1.5rem; }
+
+/* ============================================================
+   TEXT STYLING
+============================================================ */
+.font-semibold { font-weight: 600; }
+
+/* ============================================================
+   BORDERS
+============================================================ */
+.border-t { border-top: 1px solid #e5e7eb; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-xl { border-radius: 1rem; }
+
+/* ============================================================
+   ANIMATIONS
+============================================================ */
+.animate-fade-up {
+  opacity: 0;
+  transform: translateY(1rem);
+  animation: fadeUp 0.6s forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 480px) {
+  .text-section-title {
+    font-size: 1.5rem;
+    text-align: center;
+    word-wrap: break-word;
+  }
+
+  .card-interactive {
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .btn, .btn-outline, .btn-hero {
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Bubble du nom de référence */
+.reference-bubble {
+  position: absolute;
+  top: -0.75rem; /* au-dessus de la card-header */
+  right: -0.75rem; /* à droite */
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.5rem 1rem;
+  border-radius: 9999px; /* complètement arrondi = bulle */
+  font-weight: 600;
+  font-size: 0.875rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  white-space: nowrap; /* ne pas casser le texte */
+}
+
+/* Ajustement responsive pour mobile */
+@media (max-width: 480px) {
+  .reference-bubble {
+    top: -0.5rem;
+    right: -0.5rem;
+    font-size: 0.75rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+

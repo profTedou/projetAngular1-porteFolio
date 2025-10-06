@@ -1,0 +1,114 @@
+<div class="temoignages-page py-16">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="text-center mb-16 animate-fade-up">
+      <h1 class="text-section-title mb-4">Témoignages Clients</h1>
+      <p class="text-body max-w-2xl mx-auto mb-8">
+        Découvrez les retours de mes clients et collaborateurs qui ont pu apprécier la qualité de mon travail et mon engagement professionnel.
+      </p>
+
+      <!-- Stats -->
+      <div class="stats flex items-center justify-center gap-8 p-6 bg-gradient-subtle rounded-2xl max-w-md mx-auto">
+        <div class="text-center">
+          <div class="stars flex items-center gap-1 mb-1">
+            @for (star of [1,2,3,4,5]; track $index; let i = $index) {
+              <ng-container>
+                <i class="star" [ngClass]="i < averageRating ? 'filled' : ''"></i>
+              </ng-container>
+            }
+          </div>
+          <p class="text-2xl font-bold text-foreground">{{ averageRating.toFixed(1) }}</p>
+          <p class="text-body-sm text-muted-foreground">Note moyenne</p>
+        </div>
+        <div class="divider w-px h-12 bg-border"></div>
+        <div class="text-center">
+          <p class="text-2xl font-bold text-foreground">{{ totalTestimonials }}</p>
+          <p class="text-body-sm text-muted-foreground">Témoignages</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonials Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+      @for(testimonial of testimonials; track testimonial){
+        <div class="card card-interactive h-full">
+          <div class="card-content p-6 h-full flex flex-col">
+
+            <!-- Header -->
+            <div class="flex items-start gap-4 mb-4">
+              <div class="avatar w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden">
+                <img [ngSrc]=testimonial.photo [alt]=testimonial.name />
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-semibold text-foreground">{{ testimonial.name }}</h3>
+                <p class="text-sm text-primary font-medium">{{ testimonial.role }}</p>
+                <p class="text-sm text-muted-foreground">{{ testimonial.company }}</p>
+              </div>
+            </div>
+
+            <!-- Rating and Date -->
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-1">
+                @for (star of [1,2,3,4,5]; track $index; let i = $index){
+                  <ng-container>
+                    <i class="star" [ngClass]="i < testimonial.rating ? 'filled' : ''"></i>
+                  </ng-container>
+                }
+              </div>
+              <div class="flex items-center gap-1 text-body-sm text-muted-foreground">
+                <i class="calendar-icon"></i>
+                {{ testimonial.date }}
+              </div>
+            </div>
+
+            <!-- Project Badge -->
+            <span class="badge outline self-start mb-4 text-xs">{{ testimonial.project }}</span>
+
+            <!-- Testimonial Text -->
+            <div class="flex-1 mb-4">
+              <i class="quote-icon text-primary mb-2 opacity-50"></i>
+              <p class="text-body-sm italic leading-relaxed">{{ testimonial.testimonial }}</p>
+            </div>
+
+            <!-- Highlights -->
+            <div class="border-t pt-4">
+              <h4 class="font-semibold text-foreground mb-2 text-sm">Points forts soulignés :</h4>
+              <div class="flex flex-wrap gap-1">
+                @for (highlight of testimonial.highlights; track $index){
+                  <span class="badge secondary text-xs px-2 py-0.5">
+                    {{ highlight }}
+                  </span>
+                }
+              </div>
+            </div>
+
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- CTA Section -->
+    <div class="text-center animate-fade-up">
+      <div class="card card-elevated bg-gradient-hero">
+        <div class="card-content p-8">
+          <h2 class="text-section-title mb-4">Prêt à rejoindre ces clients satisfaits ?</h2>
+          <p class="text-body mb-6 max-w-2xl mx-auto">
+            Ces témoignages reflètent mon engagement à livrer des solutions de qualité et à établir des relations durables avec mes clients. Votre projet pourrait être le prochain succès !
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button class="btn-hero">
+              <i class="star-icon mr-2"></i>
+              Démarrer votre projet
+            </button>
+            <button class="btn-outline-elegant">
+              <i class="quote-icon mr-2"></i>
+              Demander un devis
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

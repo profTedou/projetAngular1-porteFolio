@@ -1,0 +1,291 @@
+/* ============================================================
+   SECTION : MISE EN PAGE GLOBALE
+============================================================ */
+.section-wrapper {
+  padding-top: 4rem;  /* équivalent à py-16 */
+  padding-bottom: 4rem;
+}
+
+.container {
+  max-width: 80rem; /* max-w-7xl */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* ============================================================
+   TEXTES & TITRES
+============================================================ */
+.text-center {
+  text-align: center;
+}
+
+.text-section-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.text-body {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+.text-body-sm {
+  font-size: 0.875rem;
+  color: #555;
+}
+
+.text-muted-foreground {
+  color: #6b7280;
+}
+
+.font-semibold { font-weight: 600; }
+.font-medium { font-weight: 500; }
+
+/* ============================================================
+   ICONES
+============================================================ */
+.icon-primary { color: #2563eb; }
+.icon-accent { color: #9333ea; }
+.icon-award { font-size: 1.875rem; }
+
+/* ============================================================
+   FLEXBOX UTILITAIRES
+============================================================ */
+.flex { display: flex; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+
+.gap-1 { gap: 0.25rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+
+/* ============================================================
+   ESPACEMENTS & MARGES
+============================================================ */
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-12 { margin-bottom: 3rem; }
+.mb-16 { margin-bottom: 4rem; }
+.mb-20 { margin-bottom: 5rem; }
+.mt-20 { margin-top: 5rem; }
+
+.pt-2 { padding-top: 0.5rem; }
+.p-8 { padding: 2rem; }
+
+/* ============================================================
+   CARTES GÉNÉRALES
+============================================================ */
+.card-interactive {
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  background: #fff;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 0.5rem;  /* espacement intérieur */
+  margin: 1rem;   /* espacement extérieur */
+}
+
+.card-interactive:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.card-header {
+  padding: 1rem;
+}
+
+.card-content {
+  padding: 1rem;
+}
+
+.card-elevated {
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  color: white;
+  background: linear-gradient(to right, #3b82f6, #9333ea);
+}
+
+/* ============================================================
+   BADGES
+============================================================ */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  border-radius: 0.5rem;
+  position: relative;
+}
+
+.badge-default {
+  background: #e5e7eb;
+  color: #111;
+}
+
+.badge-secondary {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badge-outline {
+  border: 1px solid #d1d5db;
+  color: #374151;
+  background: transparent;
+}
+
+/* ============================================================
+   BOUTONS
+============================================================ */
+.btn-outline {
+  border: 1px solid #d1d5db;
+  background: transparent;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.btn-outline:hover {
+  background: #f9fafb;
+}
+
+.btn-hero {
+  background: linear-gradient(to right, #2563eb, #9333ea);
+  color: white;
+  padding: 0.75rem 2rem;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* ============================================================
+   GRILLES (DIPLÔMES + CERTIFICATIONS)
+============================================================ */
+.diplomes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 950px) {
+  .diplomes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.certifications-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .certifications-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .certifications-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ============================================================
+   GRADIENTS & ASPECTS VISUELS
+============================================================ */
+.bg-gradient-subtle {
+  background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(to bottom right, #2563eb, #9333ea);
+}
+
+.bg-gradient-hero {
+  background: linear-gradient(to right, #3b82f6, #9333ea);
+}
+
+.aspect-video {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+}
+
+.aspect-square {
+  position: relative;
+  width: 100%;
+  padding-top: 100%;
+}
+
+/* ============================================================
+   ANIMATIONS
+============================================================ */
+.animate-fade-up {
+  animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   POSITIONNEMENT & UTILITAIRES
+============================================================ */
+.relative { position: relative; }
+.absolute { position: absolute; }
+.inset-0 { top: 0; left: 0; right: 0; bottom: 0; }
+.top-3 { top: 0.75rem; }
+.top-4 { top: 1rem; }
+.left-3 { left: 0.75rem; }
+.left-4 { left: 1rem; }
+.right-3 { right: 0.75rem; }
+.right-4 { right: 1rem; }
+
+.opacity-20 { opacity: 0.2; }
+.opacity-30 { opacity: 0.3; }
+.opacity-40 { opacity: 0.4; }
+
+.text-xs { font-size: 0.75rem; }
+.text-sm { font-size: 0.875rem; }
+.text-lg { font-size: 1.125rem; }
+.text-xl { font-size: 1.25rem; }
+.text-3xl { font-size: 1.875rem; }
+.text-5xl { font-size: 3rem; }
+.text-6xl { font-size: 3.75rem; }
+
+.text-primary { color: #2563eb; }
+.text-accent { color: #9333ea; }
+
+/* ============================================================
+   ESPACEMENTS AUTOMATIQUES ENTRE ÉLÉMENTS
+============================================================ */
+.space-y-2 > * + * { margin-top: 0.5rem; }
+.space-y-4 > * + * { margin-top: 1rem; }
+.space-y-6 > * + * { margin-top: 1.5rem; }

@@ -1,0 +1,121 @@
+/* Header fixed en haut avec fond flou */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+/* Container centralisé */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Header interne avec flex */
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+/* Logo / Nom */
+.logo {
+  font-family: 'Arial', sans-serif; /* ou ta font-display */
+  font-size: 1.25rem;
+  font-weight: bold;
+  background: linear-gradient(90deg, #ff7e5f, #feb47b);
+  -webkit-background-clip: text;
+  text-decoration-line: none;
+  -webkit-text-fill-color: transparent;
+  transition: transform 0.2s;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+/* Desktop nav */
+.desktop-nav {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #555;
+  transition: color 0.2s;
+}
+
+nav a.active,
+//.nav-link.active,
+.nav-link:hover {
+  color: #ff7e5f; /* couleur primaire */
+}
+
+/* Mobile menu button */
+.mobile-menu-button {
+  display: none; /* caché en desktop */
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* Mobile nav */
+.mobile-nav {
+  display: none;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.95);
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.mobile-nav-links {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  color: #777;
+  transition: all 0.2s;
+}
+
+.mobile-nav-link.active,
+.mobile-nav-link:hover {
+  background-color: #ff7e5f;
+  color: #fff;
+}
+
+/* Media Queries */
+@media (max-width: 1024px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    display: block;
+  }
+
+  .mobile-nav {
+    display: block;
+  }
+}
+
+/* Animation fadeIn */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

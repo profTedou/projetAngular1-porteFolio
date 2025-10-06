@@ -1,0 +1,146 @@
+<div class="section-wrapper">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="text-center mb-16 animate-fade-up">
+      <h1 class="text-section-title mb-4">Diplômes & Certifications</h1>
+      <p class="text-body max-w-2xl mx-auto">
+        Mon parcours académique et mes certifications professionnelles qui attestent de mes compétences et de mon engagement dans l'apprentissage continu.
+      </p>
+    </div>
+
+    <!-- Diplômes -->
+    <div class="mb-20">
+      <div class="flex items-center justify-center mb-12">
+        <div class="flex items-center gap-3">
+          <i class="icon-award text-primary text-3xl"></i>
+          <h2 class="text-section-title">Diplômes Universitaires</h2>
+        </div>
+      </div>
+
+      <div class="diplomes-grid">
+        @for(diplome of diplomes; track $index){
+          <div class="card-interactive overflow-hidden">
+            <div class="aspect-video bg-gradient-subtle relative overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-primary opacity-20"></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <i class="icon-award text-primary opacity-30 text-6xl"></i>
+              </div>
+              <span class="badge badge-default absolute top-4 left-4">{{ diplome.type }}</span>
+              <span class="badge badge-secondary absolute top-4 right-4">{{ diplome.mention }}</span>
+            </div>
+
+            <div class="card-header">
+              <h3 class="text-xl">{{ diplome.title }}</h3>
+              <div class="space-y-2">
+                <div class="flex items-center gap-2 text-body-sm text-muted-foreground">
+                  <i class="icon-calendar text-xs"></i> {{ diplome.date }}
+                </div>
+                <div class="flex items-center gap-2 text-body-sm text-muted-foreground">
+                  <i class="icon-map-pin text-xs"></i> {{ diplome.institution }}, {{ diplome.location }}
+                </div>
+              </div>
+            </div>
+
+            <div class="card-content space-y-6">
+              <div>
+                <h4 class="font-semibold mb-2">Spécialisation</h4>
+                <p>{{ diplome.specialization }}</p>
+              </div>
+
+              <div>
+                <h4 class="font-semibold mb-2">Description</h4>
+                <p>{{ diplome.description }}</p>
+              </div>
+
+              <div>
+                <h4 class="font-semibold mb-2">Compétences acquises</h4>
+                <div class="flex flex-wrap gap-2">
+                  @for (skill of diplome.skills; track $index){
+                    <span class="badge badge-outline text-xs">{{ skill }}</span>
+                  }
+                </div>
+              </div>
+
+              <button class="btn-outline w-full">
+                <i class="icon-download mr-2"></i> Télécharger le diplôme
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div>
+      <div class="flex items-center justify-center mb-12">
+        <div class="flex items-center gap-3">
+          <i class="icon-award text-accent text-3xl"></i>
+          <h2 class="text-section-title">Certifications Professionnelles</h2>
+        </div>
+      </div>
+
+      <div class="certifications-grid">
+        @for (cert of certifications; track $index){
+          <div class="card-interactive overflow-hidden">
+            <div class="aspect-square bg-gradient-subtle relative overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-br from-accent/20 to-primary/20"></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <i class="icon-award text-accent opacity-40 text-5xl"></i>
+              </div>
+              <span class="badge badge-default absolute top-3 left-3">{{ cert.type }}</span>
+              @if (cert.expiryDate !== 'Permanent'){
+                <span class="badge badge-outline absolute top-3 right-3">
+                  Expire: {{ cert.expiryDate }}
+                </span>
+              }
+            </div>
+
+            <div class="card-header">
+              <h3 class="text-lg">{{ cert.title }}</h3>
+              <p class="text-sm text-primary font-medium">{{ cert.provider }}</p>
+              <div class="text-xs text-muted-foreground">ID: {{ cert.credentialId }}</div>
+            </div>
+
+            <div class="card-content space-y-4">
+              <p>{{ cert.description }}</p>
+              <div>
+                <h4 class="font-semibold mb-2 text-sm">Compétences</h4>
+                <div class="flex flex-wrap gap-1">
+                  @for (skill of cert.skills.slice(0,3) ;track $index){
+                    <span class="badge badge-outline text-xs">{{ skill }}</span>
+                  }
+                  @if (cert.skills.length > 3){
+                  <span class="badge badge-outline text-xs">+{{ cert.skills.length - 3 }}</span>
+                  }
+                </div>
+              </div>
+
+              <div class="flex gap-2 pt-2">
+                <a [href]="cert.verificationUrl" target="_blank" class="btn-outline flex-1 text-xs">
+                  <i class="icon-external-link mr-1"></i> Vérifier
+                </a>
+                <button class="btn-outline flex-1 text-xs">
+                  <i class="icon-download mr-1"></i> PDF
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-20 animate-fade-up">
+      <div class="card-elevated bg-gradient-hero">
+        <div class="p-8">
+          <h2 class="text-section-title mb-4">Formation Continue</h2>
+          <p class="text-body mb-6 max-w-2xl mx-auto">
+            Je crois fermement en l'apprentissage continu. Ces certifications et diplômes reflètent mon engagement à rester à la pointe des technologies émergentes.
+          </p>
+          <button class="btn-hero">Découvrir mes compétences</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

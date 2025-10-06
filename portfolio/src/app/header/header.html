@@ -1,0 +1,41 @@
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <!-- Logo / Name -->
+      <a href="/" class="logo">
+        Fotedou Bill Junior
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav">
+        <a routerLink="" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="driveToHome()">Home</a>
+        <a routerLink="/contact" routerLinkActive="active" class="nav-link" (click)="driveToContact()">Contact Me</a>
+        <a routerLink="/about" routerLinkActive="active" class="nav-link" (click)="driveToAbout()">About Me</a>
+        <a routerLink="/realisations" routerLinkActive="active" class="nav-link" (click)="driveToRealisations()">Mes Réalisations</a>
+        <a routerLink="/diplomes" routerLinkActive="active" class="nav-link" (click)="driveToDiplomes()">Diplômes & Certificats</a>
+        <a routerLink="/references" routerLinkActive="active" class="nav-link" (click)="driveToReferences()">Références</a>
+        <a routerLink="/temoignages" routerLinkActive="active" class="nav-link" (click)="driveToTemoignages()">Témoignages</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button class="mobile-menu-button">
+        <!-- Icon can be added via CSS background or SVG -->
+        ☰
+      </button>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+      <nav class="mobile-nav-links">
+        <a href="/" class="mobile-nav-link active" (click)="driveToHome()">Home</a>
+        <a href="/contact" class="mobile-nav-link">Contact Me</a>
+        <a href="/about" class="mobile-nav-link">About Me</a>
+        <a href="/realisations" class="mobile-nav-link">Mes Réalisations</a>
+        <a href="/diplomes" class="mobile-nav-link">Diplômes & Certificats</a>
+        <a href="/references" class="mobile-nav-link">Références</a>
+        <a href="/temoignages" class="mobile-nav-link">Témoignages</a>
+      </nav>
+    </div>
+  </div>
+</header>
+

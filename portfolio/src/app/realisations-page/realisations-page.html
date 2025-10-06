@@ -1,0 +1,112 @@
+<div class="py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="text-center mb-16 animate-fade-up">
+      <h1 class="text-section-title mb-4">Mes Réalisations</h1>
+      <p class="text-body max-w-2xl mx-auto">
+        Découvrez les projets que j'ai menés avec passion, les défis relevés et les solutions innovantes développées.
+      </p>
+    </div>
+
+    <!-- Filter Categories -->
+    <div class="flex flex-wrap justify-center gap-3 mb-12">
+      <span class="badge badge-default cursor-pointer px-4 py-2">Tous</span>
+      <span class="badge badge-outline cursor-pointer px-4 py-2">Développement Web</span>
+      <span class="badge badge-outline cursor-pointer px-4 py-2">Application Web</span>
+      <span class="badge badge-outline cursor-pointer px-4 py-2">Design Web</span>
+      <span class="badge badge-outline cursor-pointer px-4 py-2">Backend Development</span>
+      <span class="badge badge-outline cursor-pointer px-4 py-2">Développement Mobile</span>
+      <span class="badge badge-outline cursor-pointer px-4 py-2">Stage Professionnel</span>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+      @for (project of projects; track project.id){
+        <div class="card card-interactive group overflow-hidden">
+          <div class="aspect-video bg-gradient-subtle relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-primary opacity-20"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="text-6xl opacity-30">1</div>
+            </div>
+            <span class="badge badge-secondary absolute top-4 left-4">{{ project.category }}</span>
+          </div>
+
+          <div class="card-header">
+            <div class="flex items-start justify-between">
+              <h3 class="card-title group-hover:text-primary transition-colors duration-200">
+                {{ project.title }}
+              </h3>
+              <div class="flex items-center gap-2 flex-shrink-0 ml-4">
+                <a href="https://github.com/fotedou-bill/ecommerce-platform" target="_blank" class="btn btn-outline p-2">
+                  <i class="icon-github"></i>
+                </a>
+                <a href="https://ecommerce-demo.fotedou-bill.com" target="_blank" class="btn btn-outline p-2">
+                  <i class="icon-external"></i>
+                </a>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-body-sm text-muted-foreground">
+              <i class="icon-calendar"></i> {{ project.period }}
+            </div>
+          </div>
+
+          <div class="card-content space-y-6">
+            <p class="text-body">
+              {{ project.description }}
+            </p>
+
+            <div>
+              <h4 class="font-semibold text-foreground mb-2 flex items-center gap-2">
+                <i class="icon-tag"></i> Technologies utilisées
+              </h4>
+              <div class="flex flex-wrap gap-2">
+                @for (tech of project.technologies; track tech){
+                  <span class="badge badge-outline text-xs">{{ tech }}</span>
+                }
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-semibold text-foreground mb-2">Objectifs du projet</h4>
+              <p class="text-body-sm">{{ project.objectives }}</p>
+            </div>
+
+            <div>
+              <h4 class="font-semibold text-foreground mb-2">Résultats & Valeurs acquises</h4>
+              <ul class="space-y-1">
+                @for (ach of project.achievements; track ach){
+                <li class="text-body-sm flex items-start gap-2">
+                  <span class="dot"></span>{{ ach }}
+                </li>
+                }
+              </ul>
+            </div>
+
+            <div class="flex gap-3 pt-4 border-t">
+              <a [href]="project.gitHubUrl" target="_blank" class="btn btn-outline flex-1">
+                Code Source
+              </a>
+              <a [href]="project.liveUrl "target="_blank" class="btn btn-primary flex-1">
+                Voir en ligne
+              </a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- CTA Section -->
+    <div class="text-center mt-16 animate-fade-up">
+      <div class="card card-elevated bg-gradient-hero">
+        <div class="card-content p-8">
+          <h2 class="text-section-title mb-4">Intéressé par mon travail ?</h2>
+          <p class="text-body mb-6 max-w-2xl mx-auto">
+            Ces projets reflètent ma passion pour le développement et mon engagement.
+          </p>
+          <a href="#contact" class="btn btn-hero">Démarrer un projet ensemble</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

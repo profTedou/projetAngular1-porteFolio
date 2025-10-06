@@ -1,0 +1,116 @@
+<div class="contact-page py-16">
+  <div class="container">
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <h1 class="section-title mb-4">Contactez-moi</h1>
+      <p class="text-body max-w-2xl mx-auto">
+        Vous avez un projet en tête ? Une question ? N'hésitez pas à me contacter.
+        Je serai ravi de discuter avec vous et de voir comment nous pouvons collaborer.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-12">
+      <!-- Informations de contact -->
+      <div class="space-y-8">
+        <div class="card">
+          <h3 class="card-title flex items-center gap-2">
+            📩 Informations de Contact
+          </h3>
+          <div class="card-body space-y-6">
+            <div class="contact-item">
+              <div class="icon">📧</div>
+              <div>
+                <h4>Email</h4>
+                <a href="mailto:billjuniorfotedou@gmail.com">billjuniorfotedou&#64;gmail.com</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="icon">📞</div>
+              <div>
+                <h4>Téléphone</h4>
+                <a href="tel:+2376XXXXXXX">+237 6XX XXX XXX</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="icon">💬</div>
+              <div>
+                <h4>WhatsApp</h4>
+                <a href="https://wa.me/2376XXXXXXX" target="_blank">+237 6XX XXX XXX</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="icon">📍</div>
+              <div>
+                <h4>Localisation</h4>
+                <p>Yaoundé, Cameroun</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Disponibilité -->
+        <div class="card">
+          <h3 class="card-title flex items-center gap-2">⏰ Disponibilité</h3>
+          <div class="card-body space-y-4">
+            <div class="availability">
+              <span>Lundi - Vendredi</span>
+              <span>8h00 - 18h00</span>
+            </div>
+            <div class="availability">
+              <span>Samedi</span>
+              <span>9h00 - 15h00</span>
+            </div>
+            <div class="availability">
+              <span>Dimanche</span>
+              <span>Sur rendez-vous</span>
+            </div>
+            <p class="response-time">Temps de réponse moyen : 24h</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulaire -->
+      <div class="lg:col-span-2">
+        <div class="card">
+          <h3 class="card-title">Envoyez-moi un message</h3>
+          <div class="card-body">
+            <form [formGroup]="contactForm" class="space-y-6" (ngSubmit)="onSubmit()">
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label for="name">Nom complet *</label>
+                  <input type="text" id="name" name="name" required formControlName="name" />
+                </div>
+                <div>
+                  <label for="email">Email *</label>
+                  <input type="email" id="email" name="email" required formControlName="email" />
+                </div>
+              </div>
+
+              <div>
+                <label for="subject">Sujet *</label>
+                <input type="text" id="subject" name="subject" required formControlName="subject" />
+              </div>
+
+              <div>
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" rows="6" required formControlName="message"></textarea>
+              </div>
+
+              <button type="submit" [disabled]="contactForm.valid" class="btn-hero w-full">
+                'Envoi en cours...' : 'Envoyer le message 🚀'
+              </button>
+
+              <p class="form-note">
+                * Champs obligatoires. Vos données sont traitées de manière confidentielle.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
